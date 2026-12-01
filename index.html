@@ -68,12 +68,6 @@ textarea{width:100%;border-radius:20px;border:none;background:var(--pn);padding:
 .banner{background:#FFF4E0;color:#7A4A00;border-radius:16px;padding:12px 18px;font-size:13px;margin-bottom:22px;line-height:1.5}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:10px 18px;border-radius:99px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
-/* login */
-.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 20%,#256136 0,transparent 45%),radial-gradient(circle at 85% 15%,#ffffff 0,transparent 35%),radial-gradient(circle at 80% 85%,#66BB33 0,transparent 45%),radial-gradient(circle at 20% 90%,#E8F6DF 0,transparent 40%),#9fd27f}
-.lcard{background:#fff;border-radius:24px;padding:28px 36px 30px;width:100%;max-width:540px}
-.lcard h1{font-weight:400;font-size:38px;text-align:center;margin:0}
-.lcard .sub{text-align:center;font-size:15px;margin:2px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--tx)}
-.lcard .inp{background:var(--pn);height:50px}
 @media (max-width:720px){
  .top{grid-template-columns:1fr auto;margin-bottom:24px}
  .top .navc{grid-column:1/-1;grid-row:2;justify-self:center}
@@ -87,8 +81,6 @@ textarea{width:100%;border-radius:20px;border:none;background:var(--pn);padding:
  .ev{font-size:0;height:7px;padding:0;margin-top:3px}
  .pnl{padding:16px 16px}
  .modal{padding:20px 18px}
- .lcard{padding:24px 22px}
- .lcard h1{font-size:30px}
 }
 </style>
 </head>
@@ -113,8 +105,8 @@ const LOGO=`<svg viewBox="0 0 992 387" width="78" aria-label="Uset" role="img"><
 
 /* ---------- estado ---------- */
 const CFG=window.USET_CONFIG||{};
-const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
-let session=null,items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
+const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+let items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
 
 /* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
@@ -247,24 +239,10 @@ function vCal(){
   return h;
 }
 
-function vLogin(msg){
-  $("app").innerHTML=`<div class="login"><form class="lcard" id="lf"><h1>Planejador de Instagram</h1><div class="sub">Acesso ao time de marketing da Uset</div>
-  <label><span class="lbl">E-mail</span><input class="inp" type="email" name="email" autocomplete="username" required></label>
-  <label style="display:block;margin-top:12px"><span class="lbl">Senha</span><input class="inp" type="password" name="senha" autocomplete="current-password" required></label>
-  <div id="lmsg" class="err" style="display:block;margin:10px 0 0 6px">${esc(msg||"")}</div>
-  <div style="display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" style="padding:14px 34px;font-size:14px">Entrar</button><button type="button" class="link" id="forgot" style="text-decoration:underline">Esqueci minha senha.</button></div></form>
-  <div style="margin-top:28px">${LOGO}</div></div>`;
-  $("lf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$("lmsg").textContent="Entrando…";
-    const{data,error}=await sb.auth.signInWithPassword({email:f.get("email"),password:f.get("senha")});
-    if(error){$("lmsg").textContent="E-mail ou senha incorretos.";return}session=data.session;await start()};
-  $("forgot").onclick=async()=>{const em=$("lf").email.value;if(!em){$("lmsg").textContent="Digite seu e-mail acima para receber o link.";return}
-    const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});$("lmsg").textContent=error?"Não foi possível enviar o e-mail.":"Enviamos um link para redefinir a senha.";$("lmsg").style.color=error?"":"var(--g)"};
-}
-
 function vShell(){
   const nav=t=>`<button data-tab="${t[0]}" class="${(page===t[0]||(["status","detalhe"].includes(page)&&back.split(":")[0]===t[0])||(page==="status"&&t[0]==="geral"))?"on":""}">${t[1]}</button>`;
   return `<div class="wrap"><div class="top"><div>${LOGO}</div><div class="navc"><nav class="nav">${[["geral","Geral"],["ideias","Ideias"],["cal","Calendário"]].map(nav).join('<span class="dot"></span>')}</nav></div>
-  <div class="user">${session?`<span class="emv">${esc(session.user.email)}</span><button class="btn soft" data-logout="1">Sair</button>`:""}<button class="btn pri sm" data-new="1">+ Nova ideia</button></div></div>
+  <div class="user"><button class="btn pri sm" data-new="1">+ Nova ideia</button></div></div>
   ${!sb?`<div class="banner"><b>Modo local:</b> as alterações estão sendo salvas só neste navegador. Para salvar na nuvem e acessar de qualquer lugar, preencha o arquivo <b>config.js</b> com os dados do Supabase (veja o LEIA-ME).</div>`:""}
   <div id="panel"></div>
   <div class="foot"><span id="saveSt" class="save"></span><br><span>Dados salvos automaticamente ${sb?"no <b style='color:var(--tx)'>Supabase</b> a cada alteração":"neste navegador"}. Faça um backup de vez em quando em Ideias › Exportar backup.</span></div></div>`;
@@ -312,7 +290,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").innerHTML)c
 document.addEventListener("change",e=>{const D=e.target.dataset;if(D.fk!==undefined){F[D.fk]=e.target.value;render()}if(D.gm!==undefined){GM=e.target.value;render()}});
 $("fileImp").addEventListener("change",e=>{const f=e.target.files[0];if(f)importJSON(f);e.target.value=""});
 document.addEventListener("click",async e=>{
-  const t=e.target.closest("[data-tab],[data-saiba],[data-open],[data-back],[data-edit],[data-dup],[data-del],[data-post],[data-cm],[data-clear],[data-exp],[data-imp],[data-new],[data-logout]");if(!t||t.closest("#frm"))return;const D=t.dataset;
+  const t=e.target.closest("[data-tab],[data-saiba],[data-open],[data-back],[data-edit],[data-dup],[data-del],[data-post],[data-cm],[data-clear],[data-exp],[data-imp],[data-new]");if(!t||t.closest("#frm"))return;const D=t.dataset;
   if(D.tab)return go(D.tab);
   if(D.saiba)return go("status",D.saiba);
   if(D.open)return go("detalhe",D.open);
@@ -321,7 +299,6 @@ document.addEventListener("click",async e=>{
   if(D.clear){F={q:"",s:"",f:"",o:"",m:""};return render()}
   if(D.exp)return D.exp==="json"?exportJSON():exportCSV();
   if(D.imp)return $("fileImp").click();
-  if(D.logout){await sb.auth.signOut();session=null;return vLogin()}
   if(D.cm!==undefined){if(D.cm==="0")calMonth=todayS().slice(0,7);else{const[y,m]=calMonth.split("-").map(Number),d=new Date(y,m-1+Number(D.cm),1);calMonth=d.getFullYear()+"-"+pad(d.getMonth()+1)}return render()}
   const it=items.find(x=>x.id===(D.edit||D.dup||D.del||D.post));if(!it)return;
   if(D.edit)return openForm(it);
@@ -329,16 +306,11 @@ document.addEventListener("click",async e=>{
   if(D.del){if(D.c){await removeItem(it.id);if(page==="detalhe")goBack();else render();toast("Ideia apagada")}else{D.c="1";const old=t.textContent;t.textContent="Confirmar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.c;t.textContent=old}},3000)}return}
   if(D.post){const u={...it,status:"Postado",data_publicada:it.data_publicada||todayS()};await saveItem(u);openForm(items.find(x=>x.id===it.id),"Marcado como postado. Confira a data publicada e cole o link do post.")}
 });
-document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&sb&&session&&!$("ov").innerHTML){await load();render()}});
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&sb&&!$("ov").innerHTML){await load();render()}});
 
 /* ---------- início ---------- */
 async function start(){$("app").innerHTML=vShell();await load();render()}
-(async()=>{
-  if(!sb){await start();return}
-  const{data}=await sb.auth.getSession();session=data.session;
-  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){const np=prompt("Digite sua nova senha (mínimo 6 caracteres):");if(np)sb.auth.updateUser({password:np}).then(({error})=>toast(error?"Não foi possível trocar a senha.":"Senha alterada"))}});
-  if(session)await start();else vLogin();
-})();
+start();
 </script>
 </body>
 </html>
