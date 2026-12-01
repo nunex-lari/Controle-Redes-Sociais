@@ -106,7 +106,7 @@ const LOGO=`<svg viewBox="0 0 992 387" width="78" aria-label="Uset" role="img"><
 /* ---------- estado ---------- */
 const CFG=window.USET_CONFIG||{};
 const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
-let items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
+let loadErr="",items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
 
 /* ---------- utilidades ---------- */
 const $=id=>document.getElementById(id);
@@ -129,13 +129,15 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");cle
 function clean(o){const r={id:o.id};FIELDS.forEach(k=>{let v=o[k]??"";if(k.startsWith("data_"))v=v?String(v).slice(0,10):null;r[k]=v});if(!ST.includes(r.status))r.status="Ideia";if(!FMT.includes(r.formato))r.formato="Outro";if(!OBJ.includes(r.objetivo))r.objetivo="Alcance";return r}
 
 /* ---------- armazenamento ---------- */
+function showErr(){const e=$("errBox");if(!e)return;e.style.display=loadErr?"block":"none";e.innerHTML=loadErr?`<b>O Supabase não respondeu como esperado.</b> Mensagem: <code>${esc(loadErr)}</code><br>As alterações estão sendo guardadas só neste navegador até isso ser resolvido.`:""}
 function cacheLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(items))}catch(e){}}
 function readLocal(){try{const v=JSON.parse(localStorage.getItem(LS_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
 function seedItems(){return SEED.map(r=>clean({id:uid(),data_planejada:r[0],formato:r[1],tema:r[2],gancho:r[3],cta:r[4],objetivo:r[5],observacoes:r[6],status:"Ideia"}))}
 function setSave(s){saveState=s;const e=$("saveSt");if(!e)return;e.className="save "+(s==="ok"?"ok":s==="err"?"err":"");e.textContent=s==="saving"?"Salvando…":s==="ok"?"Tudo salvo":s==="err"?"Erro ao salvar. Tente de novo.":""}
 async function load(){
   if(sb){const{data,error}=await sb.from("posts").select("*").order("data_planejada",{ascending:true,nullsFirst:false});
-    if(error){toast("Não foi possível carregar do Supabase. Mostrando a última cópia deste navegador.");items=(readLocal()||[]).map(clean);return}
+    if(error){loadErr=error.message||String(error);items=(readLocal()||[]).map(clean);showErr();return}
+    loadErr="";showErr();
     items=data.map(clean);cacheLocal();}
   else{const l=readLocal();items=l?l.map(clean):seedItems();cacheLocal()}
 }
@@ -143,7 +145,7 @@ async function saveItem(it){
   const row=clean(it);const i=items.findIndex(x=>x.id===row.id);if(i>=0)items[i]=row;else items.push(row);cacheLocal();render();
   if(!sb){setSave("ok");return true}
   setSave("saving");const{error}=await sb.from("posts").upsert(row);
-  if(error){setSave("err");toast("Erro ao salvar no Supabase: "+error.message);return false}
+  if(error){setSave("err");loadErr="Erro ao salvar: "+error.message;showErr();return false}
   setSave("ok");return true;
 }
 async function removeItem(id){
@@ -244,6 +246,7 @@ function vShell(){
   return `<div class="wrap"><div class="top"><div>${LOGO}</div><div class="navc"><nav class="nav">${[["geral","Geral"],["ideias","Ideias"],["cal","Calendário"]].map(nav).join('<span class="dot"></span>')}</nav></div>
   <div class="user"><button class="btn pri sm" data-new="1">+ Nova ideia</button></div></div>
   ${!sb?`<div class="banner"><b>Modo local:</b> as alterações estão sendo salvas só neste navegador. Para salvar na nuvem e acessar de qualquer lugar, preencha o arquivo <b>config.js</b> com os dados do Supabase (veja o LEIA-ME).</div>`:""}
+  <div id="errBox" class="banner" style="display:none;background:#FDE8E8;color:#8A1F1F"></div>
   <div id="panel"></div>
   <div class="foot"><span id="saveSt" class="save"></span><br><span>Dados salvos automaticamente ${sb?"no <b style='color:var(--tx)'>Supabase</b> a cada alteração":"neste navegador"}. Faça um backup de vez em quando em Ideias › Exportar backup.</span></div></div>`;
 }
@@ -309,7 +312,7 @@ document.addEventListener("click",async e=>{
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&sb&&!$("ov").innerHTML){await load();render()}});
 
 /* ---------- início ---------- */
-async function start(){$("app").innerHTML=vShell();await load();render()}
+async function start(){$("app").innerHTML=vShell();if(CFG.SUPABASE_URL&&!window.supabase){loadErr="A biblioteca do Supabase não carregou (verifique a internet ou bloqueador de anúncios).";}await load();showErr();render()}
 start();
 </script>
 </body>
