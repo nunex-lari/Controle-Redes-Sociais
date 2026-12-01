@@ -7,7 +7,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 380'%3E%3Ccircle cx='190' cy='190' r='190' fill='%23256136'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <style>
 /* Identidade alinhada ao Painel de Produção Uset: Rajdhani, cabeçalho verde com grafismo do U, cartões brancos, títulos em caixa alta verdes, selos de status */
 :root{--g:#256136;--g2:#1d4f2b;--gl:#e6f1e8;--gl2:#f0f6f1;--bg:#f4f7f4;--card:#fff;--pn:#f4f7f4;--tx:#1f2420;--tx2:#3b443d;--tx3:#69736b;--bd:#dfe6e0;--line:#dfe6e0;--red:#c9372c;--an:#c98e00;--ok:#2e8b46;--sh:0 1px 2px rgba(20,40,25,.05),0 2px 8px rgba(20,40,25,.04);color-scheme:light}
@@ -122,7 +123,10 @@ const LOGO=`<svg viewBox="0 0 992 387" width="78" aria-label="Uset" role="img"><
 const LOGO_W=LOGO.replace('fill="#256136"','fill="#fff"').replace('width="78"','class="logo"');
 /* ---------- estado ---------- */
 const CFG=window.USET_CONFIG||{};
-const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY,{auth:{persistSession:false,autoRefreshToken:false}}):null;
+const FB=CFG.FIREBASE||{},MIG=CFG.MIGRAR_DO_SUPABASE||{};
+const hasFB=!!(FB.apiKey&&FB.projectId);
+let db=null;try{if(hasFB&&window.firebase){firebase.initializeApp(FB);db=firebase.firestore()}}catch(e){console.error(e)}
+const sb=db;
 let loadErr="",items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
 
 /* ---------- utilidades ---------- */
@@ -146,28 +150,51 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");cle
 function clean(o){const r={id:o.id};FIELDS.forEach(k=>{let v=o[k]??"";if(k.startsWith("data_"))v=v?String(v).slice(0,10):null;r[k]=v});if(!ST.includes(r.status))r.status="Ideia";if(!FMT.includes(r.formato))r.formato="Outro";if(!OBJ.includes(r.objetivo))r.objetivo="Alcance";return r}
 
 /* ---------- armazenamento ---------- */
-function showErr(){const e=$("errBox");if(!e)return;e.style.display=loadErr?"block":"none";e.innerHTML=loadErr?`<b>O Supabase não respondeu como esperado.</b> Mensagem: <code>${esc(loadErr)}</code><br>As alterações estão sendo guardadas só neste navegador até isso ser resolvido.`:""}
+function showErr(){const e=$("errBox");if(!e)return;e.style.display=loadErr?"block":"none";e.innerHTML=loadErr?`<b>O Firebase não respondeu como esperado.</b> Mensagem: <code>${esc(loadErr)}</code><br>As alterações estão sendo guardadas só neste navegador até isso ser resolvido.`:""}
 function cacheLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(items))}catch(e){}}
 function readLocal(){try{const v=JSON.parse(localStorage.getItem(LS_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
 function seedItems(){return SEED.map(r=>clean({id:uid(),data_planejada:r[0],formato:r[1],tema:r[2],gancho:r[3],cta:r[4],objetivo:r[5],observacoes:r[6],status:"Ideia"}))}
 function setSave(s){saveState=s;const e=$("saveSt");if(!e)return;e.className="save "+(s==="ok"?"ok":s==="err"?"err":"");e.textContent=s==="saving"?"Salvando…":s==="ok"?"Tudo salvo":s==="err"?"Erro ao salvar. Tente de novo.":""}
+const COL=()=>db.collection("posts"),APPDOC=()=>db.collection("meta").doc("app");
+const toDoc=r=>{const o={...r};delete o.id;o.updated_at=new Date().toISOString();return o};
+async function batchWrite(rows){for(let i=0;i<rows.length;i+=400){const b=db.batch();rows.slice(i,i+400).forEach(r=>b.set(COL().doc(r.id),toDoc(r)));await b.commit()}}
+function loadScript(src){return new Promise((res,rej)=>{const t=document.createElement("script");t.src=src;t.onload=res;t.onerror=()=>rej(new Error("não carregou "+src));document.head.appendChild(t)})}
+async function fromSupabase(){
+  if(!MIG.URL||!MIG.KEY)return null;
+  try{if(!window.supabase)await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2");
+    const c=window.supabase.createClient(MIG.URL,MIG.KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+    const{data,error}=await c.from("posts").select("*");if(error)throw error;return data.map(clean)}
+  catch(e){console.warn("Migração do Supabase falhou:",e);return null}
+}
+async function firstRun(){
+  const sup=await fromSupabase()||[],loc=(readLocal()||[]).map(clean),key=r=>(r.tema||"").trim().toLowerCase()+"|"+(r.data_planejada||"");
+  const m=new Map();sup.forEach(r=>m.set(key(r),r));
+  loc.forEach(r=>{const k=key(r),ex=m.get(k)||[...m.values()].find(x=>x.id===r.id);if(ex){m.delete(key(ex));m.set(k,{...r,id:ex.id})}else m.set(k,r)});
+  let rows=[...m.values()],src=[sup.length?"Supabase":"",loc.length?"navegador":""].filter(Boolean).join(" + ");
+  if(!rows.length){rows=seedItems();src="planilha inicial"}
+  await batchWrite(rows);await APPDOC().set({iniciado_em:new Date().toISOString(),origem:src});
+  toast(`Dados copiados para o Firebase (${rows.length} ideias, origem: ${src})`);return rows;
+}
+let unsub=null;
 async function load(){
-  if(sb){const{data,error}=await sb.from("posts").select("*").order("data_planejada",{ascending:true,nullsFirst:false});
-    if(error){loadErr=error.message||String(error);items=(readLocal()||[]).map(clean);showErr();return}
-    loadErr="";showErr();
-    items=data.map(clean);cacheLocal();}
-  else{const l=readLocal();items=l?l.map(clean):seedItems();cacheLocal()}
+  if(db){
+    try{const snap=await COL().get();
+      if(snap.empty){const m=await APPDOC().get();items=m.exists?[]:await firstRun()}
+      else items=snap.docs.map(d=>clean({id:d.id,...d.data()}));
+      loadErr="";cacheLocal();showErr();
+      if(!unsub)unsub=COL().onSnapshot(q=>{if(q.metadata.hasPendingWrites)return;items=q.docs.map(d=>clean({id:d.id,...d.data()}));cacheLocal();if(!$("ov").innerHTML)render()},e=>{loadErr=e.message;showErr()});
+    }catch(e){loadErr=e.message||String(e);items=(readLocal()||[]).map(clean);showErr()}
+  }else{const l=readLocal();items=l?l.map(clean):seedItems();cacheLocal()}
 }
 async function saveItem(it){
   const row=clean(it);const i=items.findIndex(x=>x.id===row.id);if(i>=0)items[i]=row;else items.push(row);cacheLocal();render();
-  if(!sb){setSave("ok");return true}
-  setSave("saving");const{error}=await sb.from("posts").upsert(row);
-  if(error){setSave("err");loadErr="Erro ao salvar: "+error.message;showErr();return false}
-  setSave("ok");return true;
+  if(!db){setSave("ok");return true}
+  setSave("saving");try{await COL().doc(row.id).set(toDoc(row));setSave("ok");return true}
+  catch(e){setSave("err");loadErr="Erro ao salvar: "+e.message;showErr();return false}
 }
 async function removeItem(id){
   items=items.filter(x=>x.id!==id);cacheLocal();
-  if(sb){setSave("saving");const{error}=await sb.from("posts").delete().eq("id",id);if(error){setSave("err");toast("Erro ao apagar: "+error.message);await load()}else setSave("ok")}else setSave("ok");
+  if(db){setSave("saving");try{await COL().doc(id).delete();setSave("ok")}catch(e){setSave("err");toast("Erro ao apagar: "+e.message);await load()}}else setSave("ok");
 }
 
 /* ---------- export / import ---------- */
@@ -181,7 +208,7 @@ async function importJSON(file){
   try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.posts;if(!Array.isArray(list))throw 0;
     if(!confirm(`Restaurar ${list.length} ideias deste backup? Ideias com o mesmo código serão atualizadas e as novas, adicionadas. Nada será apagado.`))return;
     const rows=list.map(x=>clean({...x,id:x.id||uid()}));
-    if(sb){setSave("saving");const{error}=await sb.from("posts").upsert(rows);if(error){setSave("err");toast("Erro ao restaurar: "+error.message);return}setSave("ok")}
+    if(db){setSave("saving");try{await batchWrite(rows);setSave("ok")}catch(e){setSave("err");toast("Erro ao restaurar: "+e.message);return}}
     rows.forEach(r=>{const i=items.findIndex(x=>x.id===r.id);if(i>=0)items[i]=r;else items.push(r)});cacheLocal();render();toast("Backup restaurado")
   }catch(e){toast("Arquivo de backup inválido")}
 }
@@ -263,10 +290,10 @@ function vShell(){
   const nav=t=>`<button data-tab="${t[0]}" class="${(page===t[0]||(["status","detalhe"].includes(page)&&back.split(":")[0]===t[0])||(page==="status"&&t[0]==="geral"))?"on":""}">${t[1]}</button>`;
   return `<header class="hdr"><div class="top"><div>${LOGO_W}</div><div class="navc"><nav class="nav">${[["geral","Geral"],["ideias","Ideias"],["cal","Calendário"]].map(nav).join('<span class="dot"></span>')}</nav></div>
   <div class="user"><button class="btn pri sm" data-new="1">+ Nova ideia</button></div></div></header><div class="wrap">
-  ${!CFG.SUPABASE_URL?`<div class="banner"><b>Modo local:</b> as alterações estão sendo salvas só neste navegador. Para salvar na nuvem e acessar de qualquer lugar, preencha o arquivo <b>config.js</b> com os dados do Supabase (veja o LEIA-ME).</div>`:""}
+  ${!hasFB?`<div class="banner"><b>Modo local:</b> as alterações estão sendo salvas só neste navegador. Para salvar na nuvem e acessar de qualquer lugar, preencha o arquivo <b>config.js</b> com os dados do Firebase (veja o LEIA-ME).</div>`:""}
   <div id="errBox" class="banner" style="display:none;background:#FDE8E8;color:#8A1F1F"></div>
   <div id="panel"></div>
-  <div class="foot"><span id="saveSt" class="save"></span><br><span>USET · Planejador de Instagram · dados salvos automaticamente ${sb?"no <b style='color:var(--tx)'>Supabase</b> a cada alteração":"neste navegador"}. Faça um backup de vez em quando em Ideias › Exportar backup.</span></div></div>`;
+  <div class="foot"><span id="saveSt" class="save"></span><br><span>USET · Planejador de Instagram · dados salvos automaticamente ${db?"no <b style='color:var(--tx)'>Firebase</b> a cada alteração":"neste navegador"}. Faça um backup de vez em quando em Ideias › Exportar backup.</span></div></div>`;
 }
 
 function render(){
@@ -327,10 +354,10 @@ document.addEventListener("click",async e=>{
   if(D.del){if(D.c){await removeItem(it.id);if(page==="detalhe")goBack();else render();toast("Ideia apagada")}else{D.c="1";const old=t.textContent;t.textContent="Confirmar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.c;t.textContent=old}},3000)}return}
   if(D.post){const u={...it,status:"Postado",data_publicada:it.data_publicada||todayS()};await saveItem(u);openForm(items.find(x=>x.id===it.id),"Marcado como postado. Confira a data publicada e cole o link do post.")}
 });
-document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&sb&&!$("ov").innerHTML){await load();render()}});
+
 
 /* ---------- início ---------- */
-async function start(){$("app").innerHTML=vShell();if(CFG.SUPABASE_URL&&!window.supabase){loadErr="A biblioteca do Supabase não carregou (verifique a internet ou bloqueador de anúncios).";}await load();showErr();render()}
+async function start(){$("app").innerHTML=vShell();if(hasFB&&!db){loadErr="A biblioteca do Firebase não carregou (verifique a internet ou o bloqueador de anúncios).";}await load();showErr();render()}
 start();
 </script>
 </body>
