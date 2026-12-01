@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planejador de Instagram · Uset</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 380 380'%3E%3Ccircle cx='190' cy='190' r='190' fill='%23256136'/%3E%3C/svg%3E">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--g:#256136;--gl:#66BB33;--pn:#F1F1F1;--tx:#111;--tx2:#5c5c5c;--tx3:#8a8a8a;--red:#DC2F33;--line:#c9c9c9}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--tx);font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--g)}
+.wrap{max-width:1040px;margin:0 auto;padding:22px 20px 40px}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:34px}
+.nav{display:inline-flex;align-items:center;border:1px solid #8c8c8c;border-radius:99px;padding:3px 6px}
+.nav button{border:none;outline:none;background:transparent;font-size:14px;padding:6px 16px;border-radius:99px;color:var(--tx2)}
+.nav button.on{color:var(--tx);font-weight:700}
+.nav .dot{width:3px;height:3px;border-radius:50%;background:var(--tx)}
+.user{display:flex;justify-content:flex-end;align-items:center;gap:10px;font-size:13px;color:var(--tx2)}
+.btn{border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:10px 20px;border:1px solid #8c8c8c;background:#fff;color:var(--tx);white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{background:#f6f6f6}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}.btn.pri:hover{background:#1d4e2b}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:#b9262a}
+.btn.gry{background:#7c7c7c;border-color:#7c7c7c;color:#fff;font-size:11px;padding:7px 18px}.btn.gry:hover{background:#666}
+.btn.soft{background:#e6e6e6;border-color:#e6e6e6;text-transform:none;font-weight:400;font-size:13px;letter-spacing:0;padding:7px 16px}
+.btn.sm{font-size:10px;padding:7px 13px}
+.btn.lg{font-size:14px;padding:14px 42px}
+.link{border:none;background:transparent;color:var(--g);font-size:15px;white-space:nowrap;padding:4px 0}
+.pnl{background:var(--pn);border-radius:22px;padding:20px 24px}
+.pnl-t{font-size:19px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--tx)}
+.big{font-weight:800;letter-spacing:-.02em;line-height:1}
+.chip{font-size:12px;padding:3px 11px;border-radius:99px;display:inline-block;white-space:nowrap}
+.inp{border-radius:99px;border:none;background:#fff;height:40px;padding:0 16px;width:100%;outline:none}
+.inp:focus,textarea:focus{box-shadow:0 0 0 2px var(--gl)}
+select.inp{text-align:center;text-align-last:center}
+textarea{width:100%;border-radius:20px;border:none;background:var(--pn);padding:12px 16px;outline:none;resize:vertical}
+.hd{display:flex;align-items:center;gap:26px;margin-bottom:38px}
+.hd .vbar{width:1px;align-self:stretch;background:var(--tx)}
+.hd p{font-size:14px;color:var(--tx2);max-width:340px;line-height:1.45;margin:0}
+.sg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.sc{background:var(--pn);border-radius:22px;padding:30px 12px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.sc .n{font-size:76px}
+.sc .l{font-size:14px;text-transform:uppercase;line-height:1.3;min-height:36px}
+.bar{display:flex;align-items:center;gap:12px;background:var(--pn);border-radius:99px;padding:6px 7px 6px 20px}
+.row{padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.grad{border-radius:24px;padding:14px;background:linear-gradient(110deg,#256136,#66BB33 40%,#E8F6DF 68%,#66BB33)}
+.grad>div{background:#fff;border-radius:18px;padding:22px 22px 24px}
+.lbl{font-size:13px;display:block;margin:0 0 5px 6px}
+.fl{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{min-height:92px;background:#fff;border-radius:12px;padding:6px;font-size:12px}
+.ev{display:block;margin-top:4px;padding:3px 8px;border-radius:99px;color:#fff;font-size:11px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;cursor:pointer;border:none;width:100%;text-align:left}
+.dotl{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.foot{text-align:center;font-size:13px;color:var(--tx2);margin-top:40px}
+.save{font-size:12px;color:var(--tx3)}
+.save.ok{color:#2CA24A}.save.err{color:var(--red)}
+.ov{position:fixed;inset:0;background:rgba(255,255,255,.75);backdrop-filter:blur(2px);display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto;z-index:20}
+.modal{background:#fff;border:1px solid #d6d6d6;border-radius:22px;padding:26px 30px;width:100%;max-width:640px;box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
+.err{font-size:13px;color:var(--red);margin-left:8px}
+.banner{background:#FFF4E0;color:#7A4A00;border-radius:16px;padding:12px 18px;font-size:13px;margin-bottom:22px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;font-size:13px;padding:10px 18px;border-radius:99px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+/* login */
+.login{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 15% 20%,#256136 0,transparent 45%),radial-gradient(circle at 85% 15%,#ffffff 0,transparent 35%),radial-gradient(circle at 80% 85%,#66BB33 0,transparent 45%),radial-gradient(circle at 20% 90%,#E8F6DF 0,transparent 40%),#9fd27f}
+.lcard{background:#fff;border-radius:24px;padding:28px 36px 30px;width:100%;max-width:540px}
+.lcard h1{font-weight:400;font-size:38px;text-align:center;margin:0}
+.lcard .sub{text-align:center;font-size:15px;margin:2px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--tx)}
+.lcard .inp{background:var(--pn);height:50px}
+@media (max-width:720px){
+ .top{grid-template-columns:1fr auto;margin-bottom:24px}
+ .top .navc{grid-column:1/-1;grid-row:2;justify-self:center}
+ .sg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sc .n{font-size:58px}
+ .hd{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:26px}
+ .hd .vbar{display:none}
+ .big.t{font-size:40px!important}
+ .fl{grid-template-columns:1fr;gap:4px}
+ .day{min-height:56px;padding:4px}
+ .ev{font-size:0;height:7px;padding:0;margin-top:3px}
+ .pnl{padding:16px 16px}
+ .modal{padding:20px 18px}
+ .lcard{padding:24px 22px}
+ .lcard h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="ov"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="fileImp" accept=".json,application/json" hidden>
+
+<script>
+/* ---------- constantes ---------- */
+const ST=["Ideia","Em produção","Pronto para postar","Postado"];
+const SCOL={"Ideia":"#ADADAD","Em produção":"#F7941D","Pronto para postar":"#0077B6","Postado":"#2CA24A"};
+const SCH={"Ideia":["#E6E6E6","#4a4a4a"],"Em produção":["#FDDDB8","#8A4B00"],"Pronto para postar":["#BDE3F5","#004B73"],"Postado":["#A8E2B5","#145A26"]};
+const FMT=["Reel","Carrossel","Story","Imagem","Outro"];
+const OBJ=["Alcance","Confiança","Venda"],META={"Alcance":60,"Confiança":30,"Venda":10};
+const OBC={"Alcance":"#256136","Confiança":"#0E89AE","Venda":"#E2007A"};
+const FIELDS=["tema","gancho","formato","objetivo","cta","status","data_planejada","data_publicada","link","legenda","observacoes"];
+const LS_KEY="uset_planejador_posts_v1";
+const SEED=[["2027-01-04","Reel","Timelapse da montagem de um stand","Veja um stand sair do zero em poucos segundos.","MONTAGEM","Alcance",""],["2027-01-06","Carrossel","Glossário de feira, parte 1","Pé-direito, piso elevado, stand modular: você sabe o que cada um significa?","GLOSSÁRIO","Alcance",""],["2027-01-08","Carrossel","O mesmo módulo em várias feiras","O mesmo stand modular em 3 feiras, e cada um parece único.","MODULAR","Alcance","Confirmar que o mesmo módulo foi reaproveitado nessas feiras antes de usar o gancho."],["2027-01-11","Reel","Render x realidade","Do 3D à feira: o que mudou entre o projeto e o stand pronto.","PROJETO","Alcance",""],["2027-01-13","Carrossel","O que pesa no orçamento de um stand","Quanto custa um stand? Depende destes 4 fatores.","ORÇAMENTO","Confiança","Trocar '4 fatores' pelos fatores reais do seu orçamento."],["2027-01-15","Reel","Erros comuns de stand","3 erros que fazem o visitante passar direto pelo seu stand.","ERROS","Alcance",""],["2027-01-18","Reel","Projetista explica 3 decisões","Por que colocamos o balcão aqui? Quem projetou explica.","DECISÃO","Confiança",""],["2027-01-20","Reel","Tour rápido por um projeto entregue","Entre neste stand em 20 segundos.","TOUR","Alcance",""],["2027-01-22","Carrossel","Sustentabilidade na prática","O que reaproveitamos neste projeto, em números.","REUSO","Confiança","Usar dados reais de reaproveitamento; se não houver, trocar o tema."],["2027-01-25","Story","Bastidor + frase de cliente","Nosso cliente resume a experiência em uma frase.","DEPOIMENTO","Confiança","Precisa de depoimento autorizado pelo cliente."],["2027-01-27","Carrossel","Glossário de feira, parte 2","Mais 4 termos de feira que todo expositor deveria saber.","GLOSSÁRIO","Alcance",""],["2027-01-29","Story","Agenda aberta para projetos do 1º semestre","Quer um stand novo nas feiras do semestre? Ainda dá tempo.","ORÇAMENTO","Venda",""]];
+const LOGO=`<svg viewBox="0 0 992 387" width="78" aria-label="Uset" role="img"><g fill="#256136"><path d="M202.66,246.28c29.44-.4,55.08-22.06,62.4-50.15l28.68-150.26c-29.82-21.47-66.39-34.15-105.94-34.15-2.12,0-4.23.09-6.33.16l-32.95,171.89h-.06c-.17,1.17-.33,2.35-.43,3.54-2.84,33.02,21.63,59.42,54.65,58.97Z"/><path d="M332.31,201.96h.08c-8.56,66.48-68.15,118.24-135.79,117.54-70.55-.73-124.2-58.52-119.84-129.06.29-4.71.85-9.36,1.63-13.94h.08S106.54,30.92,106.54,30.92C47.06,60.74,6.21,122.24,6.21,193.3c0,100.28,81.3,181.58,181.58,181.58s181.58-81.3,181.58-181.58c0-29.64-7.15-57.6-19.74-82.31l-17.31,90.97Z"/><path d="M493.46,65.04s-41.16-1.3-64.3,31.39c-19.67,27.79-18.78,49.84-18.36,63.97.35,11.72,7.47,35.78,41.9,43.47,34.42,7.69,64.43,7.15,75.37,19.82,7.73,8.96,4.17,36.53-6.42,47.52-5.49,5.69-14.88,7.59-19.19,8.12l-.21.02-114.13.16-8.82,40.25h131.77s37.12-2.18,55.15-36.42c15.02-28.52,20.1-75.83-2.32-92.79-25.09-18.98-72.77-21.99-86.72-25.07-14.97-3.31-21.76-10.09-15.15-36.52,5.6-22.38,25.1-23.67,25.1-23.67h103.36l12.82-12.71,3.68-27.54h-113.55Z"/><polygon points="655.78 64.39 655.78 64.8 618.99 64.8 577.16 319.78 576.54 320.25 577.08 320.25 577.01 320.66 625.71 320.66 625.78 320.25 747.8 320.25 756.06 279.39 632.48 279.39 643.58 211.71 732.95 211.71 741.61 170.86 650.29 170.86 661.05 105.24 765.96 105.24 781.23 89.56 781.23 64.39 655.78 64.39"/><polygon points="797.74 64.39 788.66 105.24 859.14 105.24 823.8 320.66 872.49 320.66 907.83 105.24 970.65 105.24 985.92 89.56 985.92 64.39 797.74 64.39"/></g></svg>`;
+
+/* ---------- estado ---------- */
+const CFG=window.USET_CONFIG||{};
+const sb=(CFG.SUPABASE_URL&&CFG.SUPABASE_ANON_KEY&&window.supabase)?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
+let session=null,items=[],page="geral",arg=null,back="geral",editing=null,F={q:"",s:"",f:"",o:"",m:""},GM="",calMonth=null,saveState="";
+
+/* ---------- utilidades ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const isoLocal=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const todayS=()=>isoLocal(new Date());
+const dt=s=>{if(!s)return null;const[a,b,c]=s.slice(0,10).split("-").map(Number);return new Date(a,b-1,c)};
+const DW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"],MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const br=s=>{const d=dt(s);return d?pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear():"Sem data"};
+const wk=s=>{const d=dt(s);return d?DW[d.getDay()]+" "+br(s).slice(0,5):"Sem data"};
+const daysTo=s=>Math.round((dt(s)-dt(todayS()))/864e5);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():"id-"+Date.now()+"-"+Math.random().toString(16).slice(2));
+const chip=s=>`<span class="chip" style="background:${SCH[s]?.[0]||"#eee"};color:${SCH[s]?.[1]||"#333"}">${esc(s)}</span>`;
+const dchip=s=>`<span class="chip" style="background:#C9E8B8;color:#1B4D28;font-weight:700;font-size:13px">${br(s)}</span>`;
+const months=()=>[...new Set(items.map(i=>(i.data_planejada||"").slice(0,7)).filter(Boolean))].sort();
+const mlab=x=>MN[+x.slice(5)-1]+" "+x.slice(0,4);
+const byDate=(a,b)=>(a.data_planejada||"9999").localeCompare(b.data_planejada||"9999");
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("show"),2600)}
+function clean(o){const r={id:o.id};FIELDS.forEach(k=>{let v=o[k]??"";if(k.startsWith("data_"))v=v?String(v).slice(0,10):null;r[k]=v});if(!ST.includes(r.status))r.status="Ideia";if(!FMT.includes(r.formato))r.formato="Outro";if(!OBJ.includes(r.objetivo))r.objetivo="Alcance";return r}
+
+/* ---------- armazenamento ---------- */
+function cacheLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(items))}catch(e){}}
+function readLocal(){try{const v=JSON.parse(localStorage.getItem(LS_KEY)||"null");return Array.isArray(v)?v:null}catch(e){return null}}
+function seedItems(){return SEED.map(r=>clean({id:uid(),data_planejada:r[0],formato:r[1],tema:r[2],gancho:r[3],cta:r[4],objetivo:r[5],observacoes:r[6],status:"Ideia"}))}
+function setSave(s){saveState=s;const e=$("saveSt");if(!e)return;e.className="save "+(s==="ok"?"ok":s==="err"?"err":"");e.textContent=s==="saving"?"Salvando…":s==="ok"?"Tudo salvo":s==="err"?"Erro ao salvar. Tente de novo.":""}
+async function load(){
+  if(sb){const{data,error}=await sb.from("posts").select("*").order("data_planejada",{ascending:true,nullsFirst:false});
+    if(error){toast("Não foi possível carregar do Supabase. Mostrando a última cópia deste navegador.");items=(readLocal()||[]).map(clean);return}
+    items=data.map(clean);cacheLocal();}
+  else{const l=readLocal();items=l?l.map(clean):seedItems();cacheLocal()}
+}
+async function saveItem(it){
+  const row=clean(it);const i=items.findIndex(x=>x.id===row.id);if(i>=0)items[i]=row;else items.push(row);cacheLocal();render();
+  if(!sb){setSave("ok");return true}
+  setSave("saving");const{error}=await sb.from("posts").upsert(row);
+  if(error){setSave("err");toast("Erro ao salvar no Supabase: "+error.message);return false}
+  setSave("ok");return true;
+}
+async function removeItem(id){
+  items=items.filter(x=>x.id!==id);cacheLocal();
+  if(sb){setSave("saving");const{error}=await sb.from("posts").delete().eq("id",id);if(error){setSave("err");toast("Erro ao apagar: "+error.message);await load()}else setSave("ok")}else setSave("ok");
+}
+
+/* ---------- export / import ---------- */
+function download(name,content,type){const b=new Blob([content],{type});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function exportJSON(){download(`backup-planejador-uset-${todayS()}.json`,JSON.stringify({app:"planejador-instagram-uset",versao:1,exportado_em:new Date().toISOString(),posts:items},null,2),"application/json");toast("Backup baixado")}
+function exportCSV(){const H=["Data planejada","Dia","Formato","Tema","Gancho","CTA","Objetivo","Status","Data publicada","Link do post","Legenda ou roteiro","Observações"];
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const rows=[...items].sort(byDate).map(i=>[i.data_planejada?br(i.data_planejada):"",i.data_planejada?DW[dt(i.data_planejada).getDay()]:"",i.formato,i.tema,i.gancho,i.cta,i.objetivo,i.status,i.data_publicada?br(i.data_publicada):"",i.link,i.legenda,i.observacoes].map(q).join(";"));
+  download(`planejador-uset-${todayS()}.csv`,"﻿"+H.map(q).join(";")+"\n"+rows.join("\n"),"text/csv;charset=utf-8");toast("Planilha .csv baixada")}
+async function importJSON(file){
+  try{const j=JSON.parse(await file.text());const list=Array.isArray(j)?j:j.posts;if(!Array.isArray(list))throw 0;
+    if(!confirm(`Restaurar ${list.length} ideias deste backup? Ideias com o mesmo código serão atualizadas e as novas, adicionadas. Nada será apagado.`))return;
+    const rows=list.map(x=>clean({...x,id:x.id||uid()}));
+    if(sb){setSave("saving");const{error}=await sb.from("posts").upsert(rows);if(error){setSave("err");toast("Erro ao restaurar: "+error.message);return}setSave("ok")}
+    rows.forEach(r=>{const i=items.findIndex(x=>x.id===r.id);if(i>=0)items[i]=r;else items.push(r)});cacheLocal();render();toast("Backup restaurado")
+  }catch(e){toast("Arquivo de backup inválido")}
+}
+
+/* ---------- telas ---------- */
+const head=(t,d)=>`<div class="hd"><div class="big t" style="font-size:48px">${t}</div><div class="vbar"></div><p>${d}</p></div>`;
+const backBtn=()=>`<button class="btn gry" data-back="1" style="margin-bottom:16px">‹ Voltar</button>`;
+
+function vGeral(){
+  const pool=items.filter(i=>!GM||(i.data_planejada||"").startsWith(GM)),tot=pool.length||1,T=todayS();
+  const up=items.filter(i=>i.status!=="Postado"&&i.data_planejada&&i.data_planejada>=T).sort(byDate).slice(0,4);
+  const att=items.filter(i=>i.observacoes&&i.status!=="Postado").sort(byDate);
+  const rec=items.filter(i=>i.status==="Postado").sort((a,b)=>(b.data_publicada||"").localeCompare(a.data_publicada||"")).slice(0,4);
+  return head("Visão<br>Geral","Acompanhe o andamento dos posts do Instagram da Uset: o que está planejado, em produção e o que já foi ao ar.")+
+  `<div class="sg">${ST.map(s=>`<div class="sc"><div class="big n" style="color:${SCOL[s]}">${pad(pool.filter(i=>i.status===s).length)}</div><div class="l">${s}</div><button class="btn gry" data-saiba="${s}">Saiba +</button></div>`).join("")}</div>
+  <div class="bar" style="margin-bottom:38px"><span>Mês</span><select class="inp" data-gm="1"><option value="">Todos os meses</option>${months().map(x=>`<option value="${x}" ${x===GM?"selected":""}>${mlab(x)}</option>`).join("")}</select></div>
+  <div class="g2" style="margin-bottom:14px">
+   <div class="pnl"><div class="pnl-t">Próximos posts</div>${up.map(i=>`<div class="row" style="display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0"><div style="min-width:0"><div style="font-weight:600">${esc(i.tema)}</div><div style="font-size:13px;color:var(--tx2)">${wk(i.data_planejada)} · ${esc(i.formato)} · ${daysTo(i.data_planejada)===0?"hoje":"em "+daysTo(i.data_planejada)+" dias"}</div></div><button class="link" data-open="${i.id}">Detalhes ›</button></div>`).join("")||'<div class="row" style="color:var(--tx2)">Nada planejado à frente.</div>'}</div>
+   <div class="pnl"><div class="pnl-t">Mix de objetivos</div>${OBJ.map(o=>{const n=pool.filter(i=>i.objetivo===o).length,p=Math.round(100*n/tot);return `<div style="margin:14px 0"><div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px"><span>${o}</span><span style="color:var(--tx2)">${n} · ${p}% <span style="font-size:12px;color:var(--tx3)">meta ${META[o]}%</span></span></div><div style="position:relative;height:10px;border-radius:99px;background:#fff"><div style="height:10px;border-radius:99px;width:${p}%;background:${OBC[o]}"></div><div style="position:absolute;top:-3px;left:${META[o]}%;width:2px;height:16px;background:var(--tx)"></div></div></div>`}).join("")}<div style="font-size:12px;color:var(--tx3)">A linha preta marca a meta. ${GM?"Contando só "+mlab(GM)+".":"Contando todos os meses."}</div></div>
+  </div>
+  <div class="g2">
+   ${att.length?`<div class="pnl"><div class="pnl-t">Precisa confirmar <span class="chip" style="background:#FDDDB8;color:#8A4B00;vertical-align:3px">${pad(att.length)}</span></div>${att.map(i=>`<div class="row" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="min-width:0"><div style="font-weight:600">${esc(i.tema)}</div><div style="font-size:13px;color:var(--tx2);line-height:1.45">${esc(i.observacoes)}</div></div><button class="link" data-open="${i.id}">Detalhes ›</button></div>`).join("")}</div>`:""}
+   ${rec.length?`<div class="pnl"><div class="pnl-t">Postados recentemente</div>${rec.map(i=>`<div class="row" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="min-width:0"><div style="font-weight:600">${esc(i.tema)}</div><div style="font-size:13px;color:var(--tx2)">Publicado em ${br(i.data_publicada)}</div></div>${i.link?`<a class="link" href="${esc(i.link)}" target="_blank" rel="noopener">Ver post ›</a>`:`<button class="link" data-open="${i.id}">Detalhes ›</button>`}</div>`).join("")}</div>`:""}
+  </div>`;
+}
+
+function vStatus(s){
+  const l=items.filter(i=>i.status===s).sort(byDate);
+  return backBtn()+`<div class="g2" style="align-items:start;gap:30px"><div class="hd" style="margin:0"><div class="big" style="font-size:80px;color:${SCOL[s]}">${pad(l.length)}</div><div class="vbar"></div><div class="big" style="font-size:38px">${s.replace(" ","<br>")}</div></div>
+  <div><div class="pnl" style="padding:14px 24px;font-size:20px;margin-bottom:12px">Ideia</div><div class="pnl" style="padding:6px 24px">${l.map(i=>`<div class="row" style="display:flex;justify-content:space-between;gap:12px;align-items:center"><div style="min-width:0"><div style="font-weight:600;font-size:16px">${esc(i.tema)}</div><div style="font-size:13px;color:var(--tx2)">${wk(i.data_planejada)} · ${esc(i.formato)}</div></div><button class="link" data-open="${i.id}" style="font-size:16px">Detalhes ›</button></div>`).join("")||'<div class="row" style="color:var(--tx2)">Nenhuma ideia com este status.</div>'}</div></div></div>`;
+}
+
+function filtered(){const q=F.q.toLowerCase();return items.filter(i=>(!F.s||i.status===F.s)&&(!F.f||i.formato===F.f)&&(!F.o||i.objetivo===F.o)&&(!F.m||(i.data_planejada||"").startsWith(F.m))&&(!q||[i.tema,i.gancho,i.cta,i.legenda,i.observacoes].join(" ").toLowerCase().includes(q))).sort(byDate)}
+const fsel=(k,arr,lab)=>`<select class="inp" style="background:var(--pn)" data-fk="${k}"><option value="">Todos</option>${arr.map(o=>`<option value="${o}" ${o===F[k]?"selected":""}>${lab?lab(o):o}</option>`).join("")}</select>`;
+function vIdeias(){
+  const f=filtered(),any=F.q||F.s||F.f||F.o||F.m;
+  return `<div class="grad" style="margin-bottom:16px"><div>
+  <div class="big t" style="font-size:42px;margin-bottom:18px">Ideias<br>Cadastradas</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px">
+   <label style="grid-column:span 2"><span class="lbl">Pesquisar</span><input id="fq" class="inp" style="background:var(--pn)" value="${esc(F.q)}" placeholder="Tema, gancho, CTA ou legenda"></label>
+   <label><span class="lbl">Status</span>${fsel("s",ST)}</label><label><span class="lbl">Formato</span>${fsel("f",FMT)}</label>
+   <label><span class="lbl">Objetivo</span>${fsel("o",OBJ)}</label><label><span class="lbl">Mês</span>${fsel("m",months(),mlab)}</label></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" data-new="1">Nova ideia</button><button class="btn" data-exp="json">Exportar backup</button><button class="btn" data-exp="csv">Exportar .csv</button><button class="btn" data-imp="1">Restaurar backup</button></div></div></div>
+  <div style="display:flex;justify-content:center;margin-bottom:30px"><div class="bar" style="padding:7px 8px 7px 20px;font-size:14px;gap:12px">Exibindo <b>${pad(f.length)}</b> de ${pad(items.length)} ideias ${any?`<button class="btn sm" data-clear="1">Limpar filtros</button>`:""}</div></div>
+  <div class="pnl" style="padding:6px 24px">${f.map(i=>{const p=i.status==="Postado";return `<div class="row">
+   <div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div style="min-width:0"><div style="font-size:17px;font-weight:600">${esc(i.tema)}</div><div style="font-size:12px;margin-top:2px"><span style="color:var(--g)">${wk(i.data_planejada)}</span> - ${esc(i.formato).toUpperCase()} · ${esc(i.objetivo).toUpperCase()}${i.cta?" · CTA "+esc(i.cta):""}</div>${i.gancho?`<div style="font-size:14px;color:var(--tx2);margin-top:5px;line-height:1.45">"${esc(i.gancho)}"</div>`:""}</div>
+   <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-end">${chip(i.status)}${i.observacoes&&!p?`<span class="chip" style="background:#FDDDB8;color:#8A4B00">Confirmar</span>`:""}</div></div>
+   <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px"><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-open="${i.id}">Abrir</button><button class="btn" data-edit="${i.id}">Editar</button><button class="btn" data-dup="${i.id}">Duplicar</button></div><button class="btn red" data-del="${i.id}">Apagar</button></div></div>`}).join("")||`<div class="row" style="text-align:center;color:var(--tx2);padding:30px 0">${items.length?"Nenhuma ideia com esses filtros.":"Nenhuma ideia ainda. Clique em Nova ideia para começar."}</div>`}</div>`;
+}
+
+function vDetalhe(id){
+  const i=items.find(x=>x.id===id);if(!i){page="ideias";return vIdeias()}
+  const p=i.status==="Postado";
+  const fl=(k,v)=>`<div class="row fl"><div style="font-size:14px;color:var(--tx2)">${k}</div><div style="line-height:1.55">${v||'<span style="color:var(--tx3)">Não preenchido</span>'}</div></div>`;
+  return backBtn()+`<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px"><div><div class="big t" style="font-size:42px;max-width:560px;line-height:1.05">${esc(i.tema)}</div><div style="font-size:14px;margin-top:8px"><span style="color:var(--g)">${esc(i.formato).toUpperCase()}</span> - ${esc(i.objetivo).toUpperCase()}${i.cta?" · CTA "+esc(i.cta):""}</div></div>
+  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">${chip(i.status)}${p&&i.data_publicada?`<span style="font-size:13px;color:var(--tx2)">Publicado em ${br(i.data_publicada)}</span>`:""}</div></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px"><div class="bar" style="display:inline-flex;padding:7px 8px 7px 20px">Data planejada: ${i.data_planejada?dchip(i.data_planejada):'<span style="color:var(--tx3)">sem data</span>'}<button class="btn sm" data-edit="${i.id}">Remarcar</button></div>${p&&i.link?`<a class="btn" href="${esc(i.link)}" target="_blank" rel="noopener">Ver post</a>`:""}</div>
+  <div class="pnl" style="margin-bottom:30px"><div class="pnl-t">Conteúdo</div>${fl("Gancho",esc(i.gancho))}${fl("Legenda ou roteiro",esc(i.legenda).replace(/\n/g,"<br>"))}${fl("Observações",i.observacoes?`<span style="color:#8A4B00">${esc(i.observacoes)}</span>`:"")}${fl("Data publicada",i.data_publicada?br(i.data_publicada):"")}${fl("Link do post",i.link?`<a href="${esc(i.link)}" target="_blank" rel="noopener" style="word-break:break-all">${esc(i.link)}</a>`:"")}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" data-edit="${i.id}">Editar</button><button class="btn" data-dup="${i.id}">Duplicar</button><button class="btn red" data-del="${i.id}">Apagar</button></div></div>
+  <div style="text-align:center">${p?`<button class="btn lg" data-edit="${i.id}">Editar publicação</button>`:`<button class="btn pri lg" data-post="${i.id}">Marcar como postado</button>`}</div>`;
+}
+
+function vCal(){
+  if(!calMonth){const T=todayS().slice(0,7),ms=months();calMonth=ms.includes(T)||!ms.length?T:(ms.find(m=>m>=T)||ms[ms.length-1])}
+  const[y,m]=calMonth.split("-").map(Number),first=new Date(y,m-1,1),nd=new Date(y,m,0).getDate(),mi=items.filter(i=>(i.data_planejada||"").startsWith(calMonth)),T=todayS();
+  let h=head("Calen-<br>dário",`${pad(mi.length)} posts em ${MN[m-1].toLowerCase()} · ${pad(mi.filter(i=>i.status==="Postado").length)} postados. Clique em um post para ver os detalhes.`)+
+  `<div class="bar" style="padding:6px 7px;margin-bottom:14px"><button class="btn sm" data-cm="-1" aria-label="Mês anterior">‹</button><div style="flex:1;text-align:center;font-size:17px">${MN[m-1]} ${y}</div><button class="btn sm" data-cm="0">Hoje</button><button class="btn sm" data-cm="1" aria-label="Próximo mês">›</button></div>
+  <div class="pnl" style="padding:14px"><div class="cal">`+DW.map(d=>`<div style="font-size:11px;text-transform:uppercase;color:var(--tx2);text-align:center;padding:2px 0 6px">${d}</div>`).join("");
+  for(let k=0;k<first.getDay();k++)h+="<div></div>";
+  for(let d=1;d<=nd;d++){const key=`${y}-${pad(m)}-${pad(d)}`,ev=mi.filter(i=>i.data_planejada===key),td=key===T;
+    h+=`<div class="day" style="${td?"outline:2px solid var(--g)":""}"><span style="font-weight:${td?800:400}">${d}</span>${ev.map(i=>`<button class="ev" data-open="${i.id}" style="background:${i.status==="Ideia"?OBC[i.objetivo]:SCOL[i.status]}" title="${esc(i.tema)} · ${esc(i.status)}">${esc(i.tema)}</button>`).join("")}</div>`}
+  h+=`</div></div><div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--tx2);margin-top:14px">${OBJ.map(o=>`<span><span class="dotl" style="background:${OBC[o]}"></span>Ideia · ${o}</span>`).join("")}${ST.slice(1).map(s=>`<span><span class="dotl" style="background:${SCOL[s]}"></span>${s}</span>`).join("")}</div>`;
+  if(mi.length)h+=`<div class="pnl" style="margin-top:24px;padding:6px 24px">${mi.sort(byDate).map(i=>`<div class="row" style="display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0"><div style="display:flex;gap:14px;align-items:center;min-width:0"><span style="font-size:13px;color:var(--tx2);width:78px;flex:none">${wk(i.data_planejada)}</span><span style="font-weight:600;min-width:0">${esc(i.tema)}</span></div><div style="display:flex;gap:10px;align-items:center">${chip(i.status)}<button class="link" data-open="${i.id}">›</button></div></div>`).join("")}</div>`;
+  return h;
+}
+
+function vLogin(msg){
+  $("app").innerHTML=`<div class="login"><form class="lcard" id="lf"><h1>Planejador de Instagram</h1><div class="sub">Acesso ao time de marketing da Uset</div>
+  <label><span class="lbl">E-mail</span><input class="inp" type="email" name="email" autocomplete="username" required></label>
+  <label style="display:block;margin-top:12px"><span class="lbl">Senha</span><input class="inp" type="password" name="senha" autocomplete="current-password" required></label>
+  <div id="lmsg" class="err" style="display:block;margin:10px 0 0 6px">${esc(msg||"")}</div>
+  <div style="display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap"><button class="btn pri" style="padding:14px 34px;font-size:14px">Entrar</button><button type="button" class="link" id="forgot" style="text-decoration:underline">Esqueci minha senha.</button></div></form>
+  <div style="margin-top:28px">${LOGO}</div></div>`;
+  $("lf").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);$("lmsg").textContent="Entrando…";
+    const{data,error}=await sb.auth.signInWithPassword({email:f.get("email"),password:f.get("senha")});
+    if(error){$("lmsg").textContent="E-mail ou senha incorretos.";return}session=data.session;await start()};
+  $("forgot").onclick=async()=>{const em=$("lf").email.value;if(!em){$("lmsg").textContent="Digite seu e-mail acima para receber o link.";return}
+    const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.href.split("#")[0]});$("lmsg").textContent=error?"Não foi possível enviar o e-mail.":"Enviamos um link para redefinir a senha.";$("lmsg").style.color=error?"":"var(--g)"};
+}
+
+function vShell(){
+  const nav=t=>`<button data-tab="${t[0]}" class="${(page===t[0]||(["status","detalhe"].includes(page)&&back.split(":")[0]===t[0])||(page==="status"&&t[0]==="geral"))?"on":""}">${t[1]}</button>`;
+  return `<div class="wrap"><div class="top"><div>${LOGO}</div><div class="navc"><nav class="nav">${[["geral","Geral"],["ideias","Ideias"],["cal","Calendário"]].map(nav).join('<span class="dot"></span>')}</nav></div>
+  <div class="user">${session?`<span class="emv">${esc(session.user.email)}</span><button class="btn soft" data-logout="1">Sair</button>`:""}<button class="btn pri sm" data-new="1">+ Nova ideia</button></div></div>
+  ${!sb?`<div class="banner"><b>Modo local:</b> as alterações estão sendo salvas só neste navegador. Para salvar na nuvem e acessar de qualquer lugar, preencha o arquivo <b>config.js</b> com os dados do Supabase (veja o LEIA-ME).</div>`:""}
+  <div id="panel"></div>
+  <div class="foot"><span id="saveSt" class="save"></span><br><span>Dados salvos automaticamente ${sb?"no <b style='color:var(--tx)'>Supabase</b> a cada alteração":"neste navegador"}. Faça um backup de vez em quando em Ideias › Exportar backup.</span></div></div>`;
+}
+
+function render(){
+  const p=$("panel");if(!p)return;
+  p.innerHTML=page==="geral"?vGeral():page==="ideias"?vIdeias():page==="cal"?vCal():page==="status"?vStatus(arg):vDetalhe(arg);
+  document.querySelectorAll(".nav button").forEach(b=>{const k=page==="status"||page==="detalhe"?back.split(":")[0]:page;b.classList.toggle("on",b.dataset.tab===k)});
+  setSave(saveState);
+  const q=$("fq");if(q)q.oninput=e=>{F.q=e.target.value;const pos=e.target.selectionStart;render();const n=$("fq");n.focus();n.setSelectionRange(pos,pos)};
+}
+function go(p,a){if(p==="status"||p==="detalhe"){if(page==="status"&&p==="detalhe")back="status:"+arg;else if(page!=="status"&&page!=="detalhe")back=page}else back=p;page=p;arg=a;render();window.scrollTo({top:0,behavior:"smooth"})}
+function goBack(){if(back.startsWith("status:")){page="status";arg=back.slice(7);back="geral"}else{page=back;arg=null}render()}
+
+/* ---------- formulário ---------- */
+function openForm(i,hint){
+  const v=i||{tema:"",gancho:"",formato:"Reel",objetivo:"Alcance",cta:"",status:"Ideia",data_planejada:"",data_publicada:"",link:"",legenda:"",observacoes:""};
+  const s=(n,a)=>`<select name="${n}" class="inp" style="background:var(--pn)">${a.map(o=>`<option ${o===v[n]?"selected":""}>${o}</option>`).join("")}</select>`;
+  const ip=(n,t,ph)=>`<input type="${t||"text"}" name="${n}" class="inp" style="background:var(--pn)" value="${esc(v[n]||"")}" placeholder="${ph||""}">`;
+  $("ov").innerHTML=`<div class="ov" id="ovb"><form class="modal" id="frm" novalidate>
+  <div style="text-align:center;margin-bottom:18px"><div style="font-size:24px">${i?"Editar ideia":"Nova ideia"}</div><div style="font-size:14px;color:var(--tx2)">${hint||"Preencha o que já souber. Só o tema é obrigatório."}</div></div>
+  <div class="fg">
+   <label class="full"><span class="lbl">Tema *</span>${ip("tema")}<span id="eTema" class="err"></span></label>
+   <label class="full"><span class="lbl">Gancho (1ª frase)</span>${ip("gancho")}</label>
+   <label><span class="lbl">Formato</span>${s("formato",FMT)}</label><label><span class="lbl">Objetivo</span>${s("objetivo",OBJ)}</label><label><span class="lbl">CTA (palavra)</span>${ip("cta")}</label>
+   <label><span class="lbl">Status</span>${s("status",ST)}</label><label><span class="lbl">Data planejada</span>${ip("data_planejada","date")}</label><label><span class="lbl">Data publicada</span>${ip("data_publicada","date")}</label>
+   <label class="full"><span class="lbl">Link do post <span style="color:var(--tx3)">(opcional)</span></span>${ip("link","url","https://www.instagram.com/p/...")}<span id="eLink" class="err"></span></label>
+   <label class="full"><span class="lbl">Legenda ou roteiro <span style="color:var(--tx3)">(opcional)</span></span><textarea name="legenda" rows="4">${esc(v.legenda||"")}</textarea></label>
+   <label class="full"><span class="lbl">Observações <span style="color:var(--tx3)">(opcional)</span></span><textarea name="observacoes" rows="2">${esc(v.observacoes||"")}</textarea></label></div>
+  <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px"><button type="button" class="btn" id="bCancel">Cancelar</button><button type="submit" class="btn pri">Salvar</button></div></form></div>`;
+  editing=i?i.id:null;document.body.style.overflow="hidden";
+  const f=$("frm");f.tema.focus();f.tema.oninput=()=>$("eTema").textContent="";f.link.oninput=()=>$("eLink").textContent="";
+  $("bCancel").onclick=closeForm;$("ovb").onclick=e=>{if(e.target.id==="ovb")closeForm()};
+  f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));
+    if(!d.tema.trim()){$("eTema").textContent="Escreva o tema da ideia.";f.tema.focus();return}
+    if(d.link&&!/^https?:\/\//i.test(d.link.trim())){$("eLink").textContent="O link precisa começar com https://";f.link.focus();return}
+    if(d.status==="Postado"&&!d.data_publicada)d.data_publicada=todayS();
+    const base=editing?items.find(x=>x.id===editing):{id:uid()};closeForm();const ok=await saveItem({...base,...d,tema:d.tema.trim(),link:d.link.trim()});if(ok)toast(editing?"Alterações salvas":"Ideia salva")};
+}
+function closeForm(){$("ov").innerHTML="";document.body.style.overflow="";editing=null}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("ov").innerHTML)closeForm()});
+
+/* ---------- eventos ---------- */
+document.addEventListener("change",e=>{const D=e.target.dataset;if(D.fk!==undefined){F[D.fk]=e.target.value;render()}if(D.gm!==undefined){GM=e.target.value;render()}});
+$("fileImp").addEventListener("change",e=>{const f=e.target.files[0];if(f)importJSON(f);e.target.value=""});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-tab],[data-saiba],[data-open],[data-back],[data-edit],[data-dup],[data-del],[data-post],[data-cm],[data-clear],[data-exp],[data-imp],[data-new],[data-logout]");if(!t||t.closest("#frm"))return;const D=t.dataset;
+  if(D.tab)return go(D.tab);
+  if(D.saiba)return go("status",D.saiba);
+  if(D.open)return go("detalhe",D.open);
+  if(D.back)return goBack();
+  if(D.new)return openForm(null);
+  if(D.clear){F={q:"",s:"",f:"",o:"",m:""};return render()}
+  if(D.exp)return D.exp==="json"?exportJSON():exportCSV();
+  if(D.imp)return $("fileImp").click();
+  if(D.logout){await sb.auth.signOut();session=null;return vLogin()}
+  if(D.cm!==undefined){if(D.cm==="0")calMonth=todayS().slice(0,7);else{const[y,m]=calMonth.split("-").map(Number),d=new Date(y,m-1+Number(D.cm),1);calMonth=d.getFullYear()+"-"+pad(d.getMonth()+1)}return render()}
+  const it=items.find(x=>x.id===(D.edit||D.dup||D.del||D.post));if(!it)return;
+  if(D.edit)return openForm(it);
+  if(D.dup){const c={...it,id:uid(),tema:it.tema+" (cópia)",status:"Ideia",data_publicada:"",link:""};if(await saveItem(c))toast("Ideia duplicada");return}
+  if(D.del){if(D.c){await removeItem(it.id);if(page==="detalhe")goBack();else render();toast("Ideia apagada")}else{D.c="1";const old=t.textContent;t.textContent="Confirmar?";setTimeout(()=>{if(t.isConnected){delete t.dataset.c;t.textContent=old}},3000)}return}
+  if(D.post){const u={...it,status:"Postado",data_publicada:it.data_publicada||todayS()};await saveItem(u);openForm(items.find(x=>x.id===it.id),"Marcado como postado. Confira a data publicada e cole o link do post.")}
+});
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&sb&&session&&!$("ov").innerHTML){await load();render()}});
+
+/* ---------- início ---------- */
+async function start(){$("app").innerHTML=vShell();await load();render()}
+(async()=>{
+  if(!sb){await start();return}
+  const{data}=await sb.auth.getSession();session=data.session;
+  sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="PASSWORD_RECOVERY"){const np=prompt("Digite sua nova senha (mínimo 6 caracteres):");if(np)sb.auth.updateUser({password:np}).then(({error})=>toast(error?"Não foi possível trocar a senha.":"Senha alterada"))}});
+  if(session)await start();else vLogin();
+})();
+</script>
+</body>
+</html>
