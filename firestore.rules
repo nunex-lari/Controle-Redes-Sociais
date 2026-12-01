@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Regras do Firestore para o Planejador de Instagram Uset.
+// Cole no Firebase Console > Firestore Database > Regras > Publicar.
+// Acesso aberto (sem login): qualquer pessoa com o link do site pode ler e editar.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /posts/{postId} {
+      allow read: if true;
+      allow create, update: if request.resource.data.tema is string
+                            && request.resource.data.tema.size() > 0
+                            && request.resource.data.tema.size() < 500;
+      allow delete: if true;
+    }
+
+    match /meta/{docId} {
+      allow read, write: if true;
+    }
+
+    // Qualquer outra coleção fica bloqueada.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
