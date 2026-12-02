@@ -1,0 +1,196 @@
+A conexão funcionou, mas o @usetbrasil só publicou 4 posts nos últimos 30 dias, não 60. Por isso não existem "top 10" nem "5 piores". Mostro os 4 que existem, e as conclusões abaixo são indícios, não padrões comprovados.
+
+Os 4 posts, do maior para o menor alcance
+
+#	Publicado	Gancho (1ª frase)	Alcance	Visualizações	Curtidas	Coment.	Salvam.	Compart.
+1	19/11	"Espaços que representam marcas, ideias e experiências." (Catarina Aviation Show)	221	428	25	1	0	2
+2	12/11	"Mais um projeto que saiu do papel e ganhou vida." (Abrafati Show)	220	477	24	1	1	2
+3	26/11	"Projetamos, construímos e entregamos espaços que fazem a diferença." (BGS)	150	326	19	2	0	2
+4	10/11	"Ficou com dúvida em algum termo? Pergunta aqui nos comentários que a gente explica!"	109	203	13	0	0	3
+
+Os quatro são carrosséis no feed. Não houve nenhum reel, então não existem dados de tempo de exibição nem de taxa de abandono.
+
+Por que provavelmente funcionou (ou não)
+
+Catarina e Abrafati: são fotos de projetos entregues em feiras, com legenda curta e uma frase de posicionamento. Os dois tiveram o maior alcance e ficaram praticamente empatados (221 contra 220).
+BGS: tem o mesmo formato, mas alcançou cerca de 30% menos. Foi o post mais recente, então os números ainda podem subir.
+Post de dúvidas: é o único que não mostra um projeto e pede interação nos comentários. Teve o menor alcance e zero comentários, mas foi o que mais gerou compartilhamentos (3).
+
+O que os melhores têm em comum: carrossel de um projeto real, nome da feira na legenda e uma frase curta de marca. O padrão é fraco, porque o terceiro colocado segue a mesma fórmula.
+
+O que o pior tinha de diferente: a legenda é de convite à pergunta, e o conteúdo não é um projeto. Mas é um único post, então pode ser acaso.
+
+3 conclusões práticas
+
+Projetos de feira em carrossel entregam o maior alcance da conta, mas o teto é de pouco mais de 200 pessoas. Vale testar um reel do mesmo projeto, porque o Instagram costuma alcançar mais gente fora dos seguidores com vídeo.
+Salvamentos praticamente não existem (1 em 4 posts). Falta conteúdo "para guardar", como checklist de montagem de stand ou comparativo de modelos.
+Pedir "pergunta nos comentários" sem dar um motivo não gerou comentários. O post de dúvidas teve zero. Uma pergunta concreta ou uma enquete nos stories tende a funcionar melhor.
+
+O que não deu para analisar
+
+Não pude avaliar o formato "reel" nem comparar formatos.
+Não pude confirmar padrões com tão poucos posts.
+Não puxei o número de seguidores, então não calculei o alcance em relação à base.
+
+Para a análise dos 60 posts e reels que você queria, é preciso fazer o upgrade na Windsor para liberar o histórico. Quando fizer isso, me avise e eu refaço tudo.
+
+Analisa estes perfis públicos: @md8cenografia, @umacenografia, @uncenografia.
+Pra cada um: frequência de postagem, formatos que mais usam,
+os 5 posts com melhor desempenho e o gancho de cada um.
+Depois cruza com o meu perfil e me diz:
+- 3 temas que eles postam e eu não
+- 3 coisas que eu faço melhor
+- 5 ideias de conteúdo que eu poderia fazer do meu jeito,
+sem copiar ninguém.
+
+Checking whether public Instagram profiles can be read.
+
+Vou tentar ler os três perfis públicos pela web. Instagram costuma limitar o acesso sem login, então vou ver o que dá para tirar de cada um.
+
+Não consegui analisar os três perfis. Os dados que você pediu (frequência, formatos, top 5 posts e ganchos) simplesmente não chegaram até mim. O Instagram não mostra os posts de @md8cenografia, @umacenografia e @uncenografia para quem não está logado, e a busca na web não devolveu nada deles, só artigos genéricos sobre Instagram. O conector da Windsor só lê contas que o dono conectou, então ele também não serve para perfis de terceiros. Controlar um navegador para abrir os perfis exige um plano pago, que a sua conta não inclui. Preferi não preencher a lacuna de memória, porque qualquer número ou gancho que eu escrevesse seria inventado, e o cruzamento com o seu perfil ficaria falso. Por isso também não listei os 3 temas que eles postam e você não, nem as 3 coisas que você faz melhor.
+
+Dá para resolver de um destes jeitos:
+
+Prints ou texto colado: abra cada perfil no seu celular, tire prints da grade e dos 8 a 10 posts que parecerem mais fortes (com curtidas, comentários e data) e cole aqui. Eu analiso frequência, formatos e ganchos a partir disso e faço o cruzamento completo.
+Lista simples: se preferir, me mande só a primeira linha da legenda, o formato e as curtidas de cada post. Já basta para o cruzamento.
+Plano pago: com ele eu abriria os perfis diretamente, mas isso só vale se você quiser repetir essa análise com frequência.
+
+Enquanto isso, deixo 5 ideias de conteúdo que saem só dos seus próprios números e do que a Uset já faz, sem relação com nenhum concorrente. A base é pequena (4 posts), então tratem-nas como hipóteses para testar.
+
+Bastidor da montagem em reel: um timelapse curto do stand de uma feira sendo erguido, mostrando o antes e o depois do mesmo espaço. Seus carrosséis de projetos alcançam cerca de 220 pessoas, e um vídeo pode chegar a quem ainda não te segue.
+"Quanto custa montar um stand?": um carrossel com os fatores que mexem no valor (metragem, material, prazo). É um conteúdo para guardar, e hoje você quase não tem salvamentos.
+Glossário de termos de feira: você já viu que um post de dúvidas teve interesse (3 compartilhamentos). Em vez de só pedir pergunta, entregue o glossário pronto (stand modular, pé-direito, piso elevado) e peça para o cliente marcar quem precisa.
+Erro comum, solução da Uset: "3 erros que vemos em stands e como evitamos". Mostra autoridade e é um tema que costuma gerar comentários.
+Sustentabilidade na prática: você já usa a hashtag sustentabilidade. Mostre um dado concreto, como quantos materiais foram reaproveitados num projeto, em vez de só citar o tema.
+
+Se mandar os prints ou a lista, eu monto a análise completa dos três concorrentes e reviso estas ideias com base no que eles já publicam.
+
+Analisei o que os dois prints mostram: @md8cenografia e @umacenografia. O print de @uncenografia não veio. Também não dá para calcular frequência de postagem nem o top 5 de nenhum perfil, porque a grade não mostra data, curtidas, comentários nem alcance. Tudo abaixo vem só do que está visível, e os pontos que são hipótese estão marcados.
+
+O que os prints mostram
+
+	@md8cenografia	@umacenografia
+Tamanho	494 posts, 12,6 mil seguidores	179 posts, 4,7 mil seguidores
+Formato dominante (pelos ícones)	Carrosséis, com poucos reels (ex.: Profit Summit)	Predominância de reels, com alguns carrosséis
+Capa padrão	Foto noturna do stand, texto "Cliente na Feira" e logo MD8 sobre arte azul	Foto do stand com o nome do cliente em caixa alta e uma etiqueta verde com a feira
+Destaques	Montagens, Lollapalooza, Showroom, Serviços, Sobre nós, BGS 2023	Um por feira ou cliente (Beauty Fair, CIOSP, Itaú, Natural Tech, Fenasan)
+Bio	Referência em cenografia, alto padrão de acabamento, orçamento	Espaços que geram conexão, conteúdo e negócios
+
+Os 5 melhores posts e seus ganchos: não consigo montar isso só com os prints. Para fazer, preciso de curtidas e comentários dos posts de cada perfil, ou prints dos posts abertos.
+
+3 temas que eles postam e você não
+
+Cliente nomeado como gancho. As capas dos dois abrem com o nome da marca (PagBank, Itaú, JBS, Localiza). Nas suas legendas o gancho é o evento ou uma frase institucional, sem o cliente.
+Reels de stand. A UMA aposta nesse formato, e você só publicou carrosséis nos últimos 30 dias.
+Prova de reconhecimento e bastidor. A UMA tem um post sobre "2 prêmios na APAS Show 2026". A MD8 tem destaque de Montagens e fotos de equipe com capacete na grade.
+
+3 coisas que você faz melhor: com o que tenho, só consigo sustentar uma, e como lacuna, não como prova de qualidade. Nenhuma das duas grades mostra conteúdo educativo ou sobre sustentabilidade. Tudo é vitrine de projeto. Você já tem esse ângulo (o post de dúvidas e a hashtag de sustentabilidade). As outras duas eu não posso afirmar sem ver a sua grade, o seu número de seguidores e o engajamento deles.
+
+5 ideias para fazer do seu jeito
+
+"Mesmo módulo, 3 feiras": mostre o mesmo conjunto modular reaproveitado em ABRAFATI, Catarina e BGS. É o seu argumento de stand modular com prova visual.
+Reel com o projetista: 20 segundos com quem projetou explicando 3 decisões (luz, fluxo de visitantes, material), em vez de só mostrar o stand pronto.
+Render x realidade: lado a lado, a imagem 3D e a foto do stand montado.
+"Quanto custa um stand?": carrossel com o que pesa no orçamento (metragem, material, prazo). É um conteúdo para salvar, e hoje você quase não tem salvamentos.
+Frase do cliente: um depoimento curto na capa, com o nome da marca em destaque. Você adota o gancho do cliente, mas com algo que eles não mostram.
+
+Mande o print do @uncenografia e, se puder, os números de alguns posts de cada perfil (curtidas, comentários, data). Aí eu fecho frequência, top 5 e ganchos de verdade e reviso as ideias.
+
+Monta meu calendário de conteúdo de janeiro com base nas
+análises acima. Eu posto 3 vezes por semana.
+Faz uma tabela com: data, formato (reel, carrossel, story),
+tema, gancho em uma frase, palavra do CTA e objetivo
+(alcance, confiança ou venda). Mistura 60% conteúdo
+pra atrair, 30% pra criar confiança, 10% pra vender.
+Não marca nada como publicado e não agenda nada
+sem eu aprovar.
+
+Montei janeiro de 2027 com posts às segundas, quartas e sextas, começando dia 04/01. Pulei o dia 01/01 porque é feriado e sexta-feira. Dá 12 posts: 7 para atrair, 4 para criar confiança e 1 para vender, ou seja, 58%, 33% e 8%. Com 12 posts não há divisão exata em 60/30/10. Todos estão como rascunho, não agendados, e nada foi publicado.
+
+Data	Formato	Tema	Gancho	CTA	Objetivo
+Seg 04/01	Reel	Timelapse da montagem de um stand	"Veja um stand sair do zero em poucos segundos."	MONTAGEM	Alcance
+Qua 06/01	Carrossel	Glossário de feira, parte 1	"Pé-direito, piso elevado, stand modular: você sabe o que cada um significa?"	GLOSSÁRIO	Alcance
+Sex 08/01	Carrossel	O mesmo módulo em várias feiras	"O mesmo stand modular em 3 feiras, e cada um parece único."	MODULAR	Alcance
+Seg 11/01	Reel	Render x realidade	"Do 3D à feira: o que mudou entre o projeto e o stand pronto."	PROJETO	Alcance
+Qua 13/01	Carrossel	O que pesa no orçamento de um stand	"Quanto custa um stand? Depende destes 4 fatores."	ORÇAMENTO	Confiança
+Sex 15/01	Reel	Erros comuns de stand	"3 erros que fazem o visitante passar direto pelo seu stand."	ERROS	Alcance
+Seg 18/01	Reel	Projetista explica 3 decisões	"Por que colocamos o balcão aqui? Quem projetou explica."	DECISÃO	Confiança
+Qua 20/01	Reel	Tour rápido por um projeto entregue	"Entre neste stand em 20 segundos."	TOUR	Alcance
+Sex 22/01	Carrossel	Sustentabilidade na prática	"O que reaproveitamos neste projeto, em números."	REUSO	Confiança
+Seg 25/01	Story	Bastidor + frase de cliente	"Nosso cliente resume a experiência em uma frase."	DEPOIMENTO	Confiança
+Qua 27/01	Carrossel	Glossário de feira, parte 2	"Mais 4 termos de feira que todo expositor deveria saber."	GLOSSÁRIO	Alcance
+Sex 29/01	Story	Agenda aberta para projetos do 1º semestre	"Quer um stand novo nas feiras do semestre? Ainda dá tempo."	ORÇAMENTO	Venda
+
+De onde vêm as escolhas
+
+Os reels vêm de duas pistas: a UMA aposta em vídeo e você só usou carrossel nos últimos 30 dias. Cinco reels em janeiro servem como teste.
+Os glossários e o post de orçamento respondem ao seu ponto fraco: quase zero salvamentos.
+O depoimento de cliente adapta o gancho do cliente nomeado que os dois concorrentes usam nas capas.
+
+Antes de aprovar, confira
+
+Os posts de 08/01 e 22/01 dependem de fatos que eu não posso confirmar: que o mesmo módulo foi mesmo reaproveitado e o que foi reutilizado em um projeto. Troque o tema se não for verdade.
+Os ganchos de 13/01 e 22/01 pedem números reais ("4 fatores" e "em números"). Ajuste ao que você tem.
+O mix de formatos e temas é hipótese. Foi montado com só 4 posts seus e um print de cada concorrente, sem dados de desempenho deles.
+Não considerei datas de feiras de janeiro, porque não tenho essa informação. Se houver uma feira em que você esteja, vale trocar um post por uma cobertura ao vivo.
+
+Se quiser, passo isso para uma planilha com colunas de status e de link do post, ainda sem agendar nada.
+
+Crie uma planilha a partir da sua última resposta.
+
+Choosing a file format for the spreadsheet.
+
+Vou montar a planilha do calendário. Primeiro vejo se há um tipo de planilha editável disponível.
+
+A planilha calendario-conteudo-janeiro-2027.xlsx está pronta, com os 12 posts da última resposta. Não havia um tipo de planilha editável disponível aqui, então gerei um arquivo .xlsx para você baixar.
+
+Ela tem duas abas:
+
+Calendário Janeiro: data, dia da semana, formato, tema, gancho, CTA, objetivo, status, link do post e observações. Formato, objetivo e status têm lista suspensa, e há filtro e cabeçalho fixo. Todos os posts começam como "Rascunho (não agendado)", e a coluna de link fica vazia para você preencher depois.
+Resumo: conta o mix de objetivos e de formatos com fórmulas, então atualiza sozinho se você mudar o objetivo de algum post. Hoje dá 7 de alcance, 4 de confiança e 1 de venda, ou seja, 58%, 33% e 8%, perto da meta 60/30/10. Com 12 posts o mix exato não fecha em números inteiros.
+
+Na coluna Observações marquei quatro posts que dependem de algo que eu não consigo confirmar: o módulo reaproveitado (08/01), os fatores do orçamento (13/01), os números de reaproveitamento (22/01) e a autorização do cliente para o depoimento (25/01).
+
+Calendario conteudo janeiro 2027
+Planilha
+·XLSX
+PDF
+
+Quero criar um site interativo para me ajudar a planejar e organizar meus posts de Instagram.
+Antes de construir, analise a planilha que você criou nesta conversa e todas as informações que reuniu sobre meu conteúdo, perfil, público, temas e objetivos. Use esse material como base: aproveite os dados e a organização da planilha, sem inventar informações. Se algo estiver faltando ou ambíguo, sinalize isso no site ou me pergunte antes de assumir.
+
+Não faça os arquivos ainda, em faça perguntas caso necessário antes de produzir
+
+O que preciso fazer no site
+
+Organizar ideias de conteúdo em uma lista fácil de consultar.
+Ver meus conteúdos em formatos de calendário e lista.
+Marcar cada ideia como Ideia, Em produção, Pronto para postar ou Postado.
+Registrar a data de publicação e, se possível, o link do post publicado.
+Filtrar e pesquisar por status, tema, formato e data.
+Adicionar, editar, duplicar e excluir ideias.
+Incluir novas ideias com facilidade
+
+Informações de cada publicação
+Use os campos que existirem na planilha. Quando fizer sentido, inclua também:
+
+Título ou ideia principal
+Tema ou pilar de conteúdo
+Formato (Reels, carrossel, Stories, imagem ou outro)
+Legenda ou roteiro
+Chamada para ação
+Status
+Data planejada e data publicada
+Observações e link do post
+
+Não crie campos ou conteúdo só para preencher espaço. Se a planilha usar nomes ou categorias próprios, preserve-os.
+
+Salvamento dos dados
+Quero que o site mantenha minhas alterações entre usos. Implemente salvamento automático no armazenamento
+Explique de forma breve no próprio site onde os dados ficam salvos e qualquer limitação importante
+
+Aparência e facilidade de uso
+Faça uma interface limpa, agradável e fácil de usar, com a identidade enviada em anexo (não precisa usar as fontes indicadas no manual) em português. Faça versão para celular e computador. Destaque o que está planejado para os próximos dias e facilite identificar o que já foi postado.
+
+Comece o site com os dados da planilha, preservando as informações existentes. Se houver dados demais para mostrar de uma vez, organize-os em filtros ou visualizações, sem descartá-los.
+Ao terminar, confira se os principais controles funcionam e me mostre como adicionar uma ideia nova, marcar uma publicação como postada e exportar um backup.

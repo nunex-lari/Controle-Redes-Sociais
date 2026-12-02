@@ -7,7 +7,7 @@ Site para planejar e organizar os posts do Instagram da Uset. Tem visão geral, 
 | Arquivo | Para que serve |
 |---|---|
 | `index.html` | O site inteiro |
-| `config.js` | Onde você cola a configuração do Firebase. Também guarda os dados do Supabase, usados só para copiar as ideias que já existem |
+| `config.js` | Configuração do Firebase |
 | `firestore.rules` | Regras de acesso do banco, para colar no Firebase |
 | `LEIA-ME.md` | Este guia |
 
@@ -17,17 +17,11 @@ Site para planejar e organizar os posts do Instagram da Uset. Tem visão geral, 
 - **Sem o Firebase (modo local):** se o `config.js` estiver vazio, tudo fica salvo só no navegador. Uma faixa amarela no topo avisa quando o site está nesse modo.
 - **Backup:** em Ideias › Exportar backup, o site baixa um arquivo `.json`. Para recuperar, use Ideias › Restaurar backup. A restauração nunca apaga nada.
 
-## Como as ideias já salvas são mantidas
+## De onde vieram as ideias
 
-Na primeira vez que o site abrir com o banco do Firebase vazio, ele junta e copia, uma única vez:
+O site usava o Supabase antes do Firebase. Em 01/12/2026, na primeira vez que abriu com o Firebase, ele copiou sozinho as ideias do Supabase e do navegador para o Firebase (12 ideias). Essa cópia acontece uma única vez e já foi feita, então os dados do Supabase foram tirados do `config.js`. Agora o site usa só o Firebase.
 
-1. As ideias que estão no **Supabase** (dados do bloco `MIGRAR_DO_SUPABASE` no `config.js`).
-2. As ideias guardadas no **navegador** de quem abrir o site. Se a mesma ideia (mesmo tema e mesma data) estiver nos dois lugares, vale a versão do navegador, que é a editada por último.
-3. Se não houver nada em nenhum dos dois, os **12 posts iniciais** da planilha.
-
-Um aviso no rodapé mostra quantas ideias foram copiadas e de onde vieram. Depois disso, o site usa só o Firebase. Quando a cópia der certo, você pode apagar o bloco `MIGRAR_DO_SUPABASE` do `config.js`.
-
-Se a cópia automática não pegar tudo, abra o site antigo, exporte um backup e use Restaurar backup no site novo.
+Se um dia o banco do Firebase ficar vazio, o site começa com as ideias guardadas no navegador de quem abrir, ou com os 12 posts iniciais da planilha. Para recuperar dados, use Ideias › Restaurar backup.
 
 ## Passo a passo
 
@@ -62,7 +56,7 @@ Troque os arquivos `index.html` e `config.js` no repositório e publique de novo
 
 ### 4. Conferir
 
-Abra o site e veja se aparece o aviso "Dados copiados para o Firebase". No Firebase Console, em **Firestore Database › Dados**, deve existir a coleção `posts` com as ideias.
+Abra o site e veja se as ideias aparecem. No Firebase Console, em **Firestore Database › Dados**, deve existir a coleção `posts` com as ideias.
 
 ## Como usar
 
